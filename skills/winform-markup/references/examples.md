@@ -10,9 +10,15 @@ new TableLayoutPanel()
     .ColumnStyles("*|100%")
     .RowStyles("*|100%")
     .TableControls(
-        new TableLocation(0, 0, new Label().Text("Name")),
-        new TableLocation(1, 0, new TextBox().Dock(DockStyle.Fill)),
-        new TableLocation(0, 1, 2, 1, new FlowLayoutPanel().AutoSize(true)));
+        new TableLocation(0, 0,
+            new Label()
+                .Text("Name")),
+        new TableLocation(1, 0,
+            new TextBox()
+                .Dock(DockStyle.Fill)),
+        new TableLocation(0, 1, 2, 1,
+            new FlowLayoutPanel()
+                .AutoSize(true)));
 ```
 
 ## Binding
@@ -20,8 +26,10 @@ new TableLayoutPanel()
 The overloads take the source, source expression, then optional target expression.
 
 ```csharp
-new TextBox().Binding(viewModel, vm => vm.Name);
-new CheckBox().Binding(viewModel, vm => vm.Enabled, box => box.Checked);
+new TextBox()
+    .Binding(viewModel, vm => vm.Name);
+new CheckBox()
+    .Binding(viewModel, vm => vm.Enabled, box => box.Checked);
 ```
 
 ## Events
@@ -35,4 +43,51 @@ new Button()
 
 new TextBox()
     .OnKeyDown((textBox, args) => HandleKey(args.KeyCode));
+```
+
+## Required style: counterexamples
+
+Do not generate this compact construction:
+
+```csharp
+// Incorrect
+new Button().Text("Save").AutoSize(true);
+```
+
+Use one fluent call per line, including short chains:
+
+```csharp
+new Button()
+    .Text("Save")
+    .AutoSize(true);
+```
+
+Do not hide supported operations in `Also`:
+
+```csharp
+// Incorrect
+new Button()
+    .Also(button =>
+    {
+        button.Text = "Save";
+        button.AutoSize = true;
+        button.OnClick(_ => Save());
+    });
+```
+
+Use the available extensions directly:
+
+```csharp
+new Button()
+    .Text("Save")
+    .AutoSize(true)
+    .OnClick(_ => Save());
+```
+
+An unsupported event subscription may remain in `Also`. In the current library, the following uses the typed `ToolStripItem.Clicked` extension directly, while preserving the unsupported `TextChanged` subscription:
+
+```csharp
+new ToolStripStatusLabel("Ready")
+    .Also(label => label.TextChanged += HandleTextChanged)
+    .Clicked(label => HandleClick(label));
 ```

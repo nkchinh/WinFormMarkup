@@ -11,7 +11,8 @@ public class MainWindow : Form
 
     public MainWindow()
     {
-        this.Text("Main Window")
+        this
+            .Text("Main Window")
             .Localize(out var resources)
             .Icon(new Icon(GetType(), "AppIcon.ico"))
             .MinimumSize(800, 600)
@@ -42,12 +43,13 @@ public class MainWindow : Form
                 _statusText = new ToolStripStatusLabel("Ready")
                     .Localize(resources, "statusText")
                     .Alignment(ToolStripItemAlignment.Right)
+                    // ToolStripItem has no fluent TextChanged or Padding extension.
                     .Also(label =>
                     {
                         label.TextChanged += (s, e) => _secondTextLabel.Text($"Total Changes {++_counter}");
                         label.Padding = new Padding(2, 0, 6, 0);
-                        label.Clicked(_ => label.Text = DateTime.Now.ToString(CultureInfo.CurrentCulture));
-                    }),
+                    })
+                    .Clicked(label => label.Text = DateTime.Now.ToString(CultureInfo.CurrentCulture)),
                 _secondTextLabel = new ToolStripStatusLabel()
                     .Localize(resources, "changeCountText")
             )

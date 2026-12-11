@@ -100,13 +100,14 @@ Designer is verbose, and should only be maintained in a designer.  <code>#DoesNo
 
 ### With WinFormMarkup
 
-Everything can be declared in a single simple flow.  
+Everything can be declared in a single simple flow. Put each fluent call on its own line and use `Also()` only for operations without a suitable fluent extension. See the [agent skill](skills/winform-markup/SKILL.md) for the required markup style.
 
 ```csharp
-        this.Text("Main Window")
+        this
+            .Text("Main Window")
             .Icon(Properties.Resources.AppIcon)
             .Localize(out var resources)
-            .MinimumSize(800,600)
+            .MinimumSize(800, 600)
             .StartPosition(FormStartPosition.CenterScreen)
             .MainMenuStrip(
                 new ToolStripMenuItem("&File")
@@ -119,7 +120,7 @@ Everything can be declared in a single simple flow.
                         new ToolStripMenuItem("&Open")
                             .Localize(resources, "openMenuItem")
                             .Keys(Keys.Control | Keys.O)
-                            .Clicked(_=> OpenFile())
+                            .Clicked(_ => OpenFile())
                     ))
 ```
 

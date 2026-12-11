@@ -70,42 +70,72 @@ public partial class MainView
                     .Padding(30)
                     .Dock(DockStyle.Fill)
                     .TableControls(
-                        new TableLocation(0, 0, new Label().Text("First &Name:")
-                            .Dock(DockStyle.Fill).TextAlign(ContentAlignment.MiddleRight)),
-                        new TableLocation(1, 0, _firstName = new TextBox()
-                            .Dock(DockStyle.Fill)),
-                        new TableLocation(0, 1, new Label().Text("&Last Name:")
-                            .Dock(DockStyle.Fill).TextAlign(ContentAlignment.MiddleRight)),
-                        new TableLocation(1, 1, _lastName = new TextBox()
-                            .Dock(DockStyle.Fill)),
-                        new TableLocation(0, 2, new Label().Text("&Birthday:")
-                            .Dock(DockStyle.Fill).TextAlign(ContentAlignment.MiddleRight)),
-                        new TableLocation(1, 2, _dob = new DateTimePicker()
-                            .CustomFormat("dd/MM/yyyy")),
-                        new TableLocation(0, 3, new Label().Text("S&treet:")
-                            .Dock(DockStyle.Fill).TextAlign(ContentAlignment.MiddleRight)),
-                        new TableLocation(1, 3, _street = new TextBox()
-                            .Dock(DockStyle.Fill)),
-                        new TableLocation(0, 4, new Label().Text("Cit&y:")
-                            .Dock(DockStyle.Fill).TextAlign(ContentAlignment.MiddleRight)),
-                        new TableLocation(1, 4, _city = new TextBox()
-                            .Dock(DockStyle.Fill)),
-                        new TableLocation(0, 5, new Label().Text("State:")
-                            .Dock(DockStyle.Fill).TextAlign(ContentAlignment.MiddleRight)),
-                        new TableLocation(1, 5, _state = new TextBox()
-                            .Dock(DockStyle.Fill)),
-                        new TableLocation(0, 6, new Label().Text("&Zip:")
-                            .Dock(DockStyle.Fill).TextAlign(ContentAlignment.MiddleRight)),
-                        new TableLocation(1, 6, _zip = new TextBox()
-                            .Dock(DockStyle.Fill)),
+                        new TableLocation(0, 0,
+                            new Label()
+                                .Text("First &Name:")
+                                .Dock(DockStyle.Fill)
+                                .TextAlign(ContentAlignment.MiddleRight)),
+                        new TableLocation(1, 0,
+                            _firstName = new TextBox()
+                                .Dock(DockStyle.Fill)),
+                        new TableLocation(0, 1,
+                            new Label()
+                                .Text("&Last Name:")
+                                .Dock(DockStyle.Fill)
+                                .TextAlign(ContentAlignment.MiddleRight)),
+                        new TableLocation(1, 1,
+                            _lastName = new TextBox()
+                                .Dock(DockStyle.Fill)),
+                        new TableLocation(0, 2,
+                            new Label()
+                                .Text("&Birthday:")
+                                .Dock(DockStyle.Fill)
+                                .TextAlign(ContentAlignment.MiddleRight)),
+                        new TableLocation(1, 2,
+                            _dob = new DateTimePicker()
+                                .CustomFormat("dd/MM/yyyy")),
+                        new TableLocation(0, 3,
+                            new Label()
+                                .Text("S&treet:")
+                                .Dock(DockStyle.Fill)
+                                .TextAlign(ContentAlignment.MiddleRight)),
+                        new TableLocation(1, 3,
+                            _street = new TextBox()
+                                .Dock(DockStyle.Fill)),
+                        new TableLocation(0, 4,
+                            new Label()
+                                .Text("Cit&y:")
+                                .Dock(DockStyle.Fill)
+                                .TextAlign(ContentAlignment.MiddleRight)),
+                        new TableLocation(1, 4,
+                            _city = new TextBox()
+                                .Dock(DockStyle.Fill)),
+                        new TableLocation(0, 5,
+                            new Label()
+                                .Text("State:")
+                                .Dock(DockStyle.Fill)
+                                .TextAlign(ContentAlignment.MiddleRight)),
+                        new TableLocation(1, 5,
+                            _state = new TextBox()
+                                .Dock(DockStyle.Fill)),
+                        new TableLocation(0, 6,
+                            new Label()
+                                .Text("&Zip:")
+                                .Dock(DockStyle.Fill)
+                                .TextAlign(ContentAlignment.MiddleRight)),
+                        new TableLocation(1, 6,
+                            _zip = new TextBox()
+                                .Dock(DockStyle.Fill)),
                         new TableLocation(0, 7, 2, 1,
                             new FlowLayoutPanel()
                                 .FlowDirection(FlowDirection.RightToLeft)
                                 .WrapContents(false)
                                 .Dock(DockStyle.Fill)
                                 .Controls(
-                                    _saveButton = new Button().Text("&Save"),
-                                    _clearButton = new Button().Text("&Clear")))
+                                    _saveButton = new Button()
+                                        .Text("&Save"),
+                                    _clearButton = new Button()
+                                        .Text("&Clear")))
                     )
             )
             .AutoSize(true)
