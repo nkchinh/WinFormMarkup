@@ -19,6 +19,31 @@ Install the WinFormMarkup skill for AI coding agents with:
 npx skills add https://github.com/nkchinh/WinFormMarkup --skill winform-markup
 ```
 
+## Code-only views
+
+For Forms and UserControls built entirely with WinFormMarkup, mark the class with `[DesignerCategory("Code")]` from `System.ComponentModel`:
+
+```csharp
+using System.ComponentModel;
+using System.Windows.Forms;
+using WinFormMarkup.Extensions;
+
+[DesignerCategory("Code")]
+public class MainWindow : Form
+{
+    public MainWindow()
+    {
+        this
+            .Text("Main Window")
+            .Controls(
+                new Button()
+                    .Text("Save"));
+    }
+}
+```
+
+This helps Visual Studio open the source in the code editor instead of the WinForms Designer. It is an IDE hint rather than a universal designer lock. Keep hand-authored localization resources and do not disable the designer for unrelated designer-managed views. See the [agent skill](skills/winform-markup/SKILL.md) for migration and project metadata guidance.
+
 ## Problem
 In traditional WinForm designer initialization, every control is created and assigned a member variable, then styled and applied to the parent.  Although this makes it easier for tooling to parse the code, it is incredible redundant and harder to read through.  The generated block must be maintained by the designer otherwise you run the risk of breaking the parsing logic when a designer tries to load it.  This makes projects harder to work on in editors that don't support a designer (e.g., VS Code).
 

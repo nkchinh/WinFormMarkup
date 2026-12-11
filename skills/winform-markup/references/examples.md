@@ -1,5 +1,43 @@
 # Examples
 
+## Code-only form
+
+Apply the attribute to the class, not the constructor. It instructs the IDE to treat the view as code; runtime UI construction and localization remain unchanged.
+
+```csharp
+using System.ComponentModel;
+using System.Windows.Forms;
+using WinFormMarkup.Extensions;
+
+[DesignerCategory("Code")]
+public class MainWindow : Form
+{
+    public MainWindow()
+    {
+        this
+            .Text("Main Window")
+            .Controls(
+                new Button()
+                    .Text("Save")
+                    .Dock(DockStyle.Bottom));
+    }
+}
+```
+
+The same attribute applies to a code-only UserControl. For partial classes, declare it only once on the primary class declaration.
+
+If Visual Studio still uses a conflicting project-level designer subtype, an SDK-style project with implicit compile items can override that file's metadata:
+
+```xml
+<ItemGroup>
+    <Compile Update="MainWindow.cs">
+        <SubType>Code</SubType>
+    </Compile>
+</ItemGroup>
+```
+
+For projects with explicit compile items, change the existing item's subtype instead. Do not change unrelated designer-managed views or remove hand-authored localization resources.
+
 ## Table layout
 
 `TableLocation` takes column, row, then control; its spanning overload takes column span and row span before the control.

@@ -1,8 +1,10 @@
-﻿using ReactiveUI;
+﻿using System.ComponentModel;
+using ReactiveUI;
 using ReactiveUIApp.ViewModels;
 
 namespace ReactiveUIApp.Views;
 
+[DesignerCategory("Code")]
 public partial class MainView : Form, IViewFor<MainViewModel>
 {
     public MainView()

@@ -1,8 +1,10 @@
-﻿using System.Globalization;
+﻿using System.ComponentModel;
+using System.Globalization;
 using WinFormMarkup.Extensions;
 
 namespace BasicApp;
 
+[DesignerCategory("Code")]
 public class MainWindow : Form
 {
     private readonly ToolStripStatusLabel _secondTextLabel;

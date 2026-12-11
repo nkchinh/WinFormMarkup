@@ -3,7 +3,7 @@ name: winform-markup
 description: Build or update fluent WinForms interfaces with NKChinh.WinFormMarkup, including `.Controls(...)`, layouts, events, bindings, and hand-authored localization. Use when consuming NKChinh.WinFormMarkup or replacing `InitializeComponent` and Designer.cs construction with markup syntax.
 metadata:
   author: nkchinh
-  version: "0.2.2"
+  version: "0.2.3"
   repository: https://github.com/nkchinh/WinFormMarkup
   source: https://github.com/nkchinh/WinFormMarkup/tree/main/skills/winform-markup
 ---
@@ -17,6 +17,17 @@ Use WinFormMarkup to express ordinary WinForms construction as nested fluent cha
 Check the consuming project's package reference, target framework, and C# language version before choosing syntax or overloads. Read `TargetFrameworks` from the library project or installed package; .NET Framework may default to an older C# version, so avoid newer syntax unless `LangVersion` permits it. `NKChinh.WinFormMarkup` adds APIs beyond the original package, and older versions may differ.
 
 When working in the library repository, inspect `projects/WinFormMarkup/Extensions/` for signatures and `samples/BasicApp/MainWindow.cs` for composition. In another repository, use the installed package's XML documentation or source. Verify unfamiliar methods rather than inventing fluent equivalents for every WinForms property.
+
+## Code-only forms and controls
+
+- MUST apply `[DesignerCategory("Code")]` (from `System.ComponentModel`) to every new or fully migrated code-only Form or UserControl built with WinFormMarkup. For a partial class, put the attribute on the primary class declaration, once only.
+- This marks the view as code-only so Visual Studio can prefer the code editor over the WinForms Designer. It is an IDE hint, not an absolute lock across IDEs or versions.
+- Build the interface in the constructor or a hand-authored method such as `Build()`. Do not generate designer-managed `.Designer.cs` files or designer-generated `InitializeComponent()` methods for code-only views.
+- During an explicitly requested migration, preserve all initialization, event wiring, disposal, and resources before removing obsolete designer-managed UI code. Keep hand-authored `.resx` files, including culture variants, and their embedding metadata.
+- If existing project metadata still marks a code-only source file as `Form` or `UserControl`, change only that file's `Compile` item `SubType` to `Code`. For SDK-style projects with implicit compile items, use `Compile Update`; for explicit compile items, edit the existing item instead of adding a duplicate. Only add metadata when needed.
+- Do not disable the designer for unrelated or partially designer-managed views.
+
+See the [code-only view example](references/examples.md#code-only-form) for the attribute and optional project metadata.
 
 ## Required markup style
 
@@ -132,8 +143,10 @@ Resources are authored in `.resx` files; fluent construction does not generate t
 Create one manager for the owning instance and share it with its components:
 
 ```csharp
+using System.ComponentModel;
 using WinFormMarkup.Extensions;
 
+[DesignerCategory("Code")]
 public class MainWindow : Form
 {
     public MainWindow()
@@ -162,6 +175,7 @@ public class MainWindow : Form
 
 Before completing the task, review every new or modified markup chain, including nested controls and wrappers:
 
+- Verify that every new or fully migrated code-only Form or UserControl has `[DesignerCategory("Code")]`, no obsolete designer-managed UI construction, and intact hand-authored resources. Check project metadata for conflicting designer subtypes when relevant.
 - Check that every fluent call starts on its own indented line, including the first call after a constructor.
 - Inspect every `Also` invocation and verify that each operation has no suitable fluent equivalent for that receiver and version. Move available extensions into the chain; replace unnecessary callbacks with object initializers when behavior is unchanged.
 - Verify that child composition, event registration, localization order, and retained references remain correct. Recheck formatting after any automated formatter runs.
